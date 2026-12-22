@@ -1,6 +1,8 @@
 # 交接本 · handoff-notebook
 
-一个适用于 Codex 的轻量 Skill：把多步骤任务的计划与执行进度写入项目目录的「计划书.md」和「进度.md」。长对话时保存交接状态，新对话只凭这两份文件就能继续任务，不必重新交代背景。
+一个轻量 Skill：把多步骤任务的计划与执行进度写入项目目录的「计划书.md」和「进度.md」。长对话时保存交接状态，新对话只凭这两份文件就能继续任务，不必重新交代背景。
+
+交接文件只记录项目事实，不依赖某个代理的会话记录，所以可以在 Claude Code、Codex、Antigravity 等不同代理之间接力：一个代理做到一半，换另一个代理发送「按交接本接着干」即可继续。
 
 ## 功能
 
@@ -8,8 +10,25 @@
 - 执行时按步骤更新「进度.md」，记录已完成的步骤、实际产物、验证结果和下一步。
 - 对话超过 30 轮或上下文用掉一半时，先保存进度，再提醒你新开对话。
 - 新对话中发送「按交接本接着干」，Skill 会读取两份交接文件并从断点继续。
+- 记录每次更新的代理，交接文件不写入凭证，多个对话不同时写入。
 
 ## 安装
+
+### 通过 Magpie 安装（推荐，所有代理共用）
+
+[Magpie](https://usemagpie.ai) 的 Library 可以把一个 Skill 同时交给 Claude Code、Codex、Antigravity、Copilot 等多个代理，开启技能路由后由 `magpie-skills` 统一列出。
+
+1. 打开 Magpie 应用 › Library › Market，从 GitHub 添加 `fqxmczw/handoff-notebook`，路径选 `skills/handoff-notebook`。
+2. 勾选要使用它的代理。
+3. 开启 Skill 自动更新后，本仓库更新会自动同步到各代理；也可以手动运行 `magpie library skill update handoff-notebook`。
+
+命令行可调整已安装 Skill 的代理范围，例如：
+
+```sh
+magpie library skill agents handoff-notebook claude,codex,antigravity
+```
+
+### 只给 Codex 安装
 
 在 Codex 中发送：
 
@@ -73,7 +92,7 @@ skills/handoff-notebook/
 
 ## 适用范围
 
-适用于支持 `SKILL.md` 的 Codex 环境；核心规则以 Markdown 编写，也可手动复制到其他支持 Skill 的代理使用。
+适用于任何支持 `SKILL.md` 的代理（Claude Code、Codex、Antigravity 等）。`agents/openai.yaml` 只是 Codex 界面的显示名称，其他代理会忽略它。核心规则用 Markdown 编写，也可以手动复制到其他代理使用。
 
 ## 许可证
 
