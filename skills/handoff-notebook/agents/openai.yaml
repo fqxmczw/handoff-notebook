@@ -1,0 +1,3 @@
+interface:
+  display_name: "交接本"
+  short_description: "将多步骤任务的计划与进度写入文件，支持长对话交接与新会话续做"
