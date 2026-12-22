@@ -18,9 +18,10 @@
 
 [Magpie](https://usemagpie.ai) 的 Library 可以把一个 Skill 同时交给 Claude Code、Codex、Antigravity、Copilot 等多个代理，开启技能路由后由 `magpie-skills` 统一列出。
 
-1. 打开 Magpie 应用 › Library › Market，从 GitHub 添加 `fqxmczw/handoff-notebook`，路径选 `skills/handoff-notebook`。
-2. 勾选要使用它的代理。
-3. 开启 Skill 自动更新后，本仓库更新会自动同步到各代理；也可以手动运行 `magpie library skill update handoff-notebook`。
+1. 打开 Magpie 应用，进入 **资源库 › 技能 › 资源库中**（不要点「发现」，那里只搜 skills.sh）。
+2. 在列表上方的输入框填写 `fqxmczw/handoff-notebook`，点击 **查找技能**。
+3. 勾选 `handoff-notebook`，选择要使用它的代理，点击 **安装 1 个技能**。
+4. 开启「技能自动更新」后，本仓库更新会自动同步到各代理；也可以手动运行 `magpie library skill update handoff-notebook`。
 
 命令行可调整已安装 Skill 的代理范围，例如：
 
