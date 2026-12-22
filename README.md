@@ -71,10 +71,6 @@ skills/handoff-notebook/
 └── agents/openai.yaml
 ```
 
-## 可选：自动会话接力
-
-如果环境中安装了配套的 `auto-handoff` 技能，用户要求无人值守长任务或上下文将满时自动换会话续跑时，会按其说明启动接力；本 Skill 仍负责维护两份交接文件。
-
 ## 适用范围
 
 适用于支持 `SKILL.md` 的 Codex 环境；核心规则以 Markdown 编写，也可手动复制到其他支持 Skill 的代理使用。
